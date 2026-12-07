@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>My Pet Stickers</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>StickerStudioProductionAPIRoot</key>
+	<string>$(EMJO_STUDIO_PRODUCTION_ROOT)</string>
+	<key>StickerStudioSandboxAPIRoot</key>
+	<string>$(EMJO_STUDIO_SANDBOX_ROOT)</string>
+	<key>StickerStudioPrivacyURL</key>
+	<string>$(EMJO_STUDIO_PRIVACY_URL)</string>
+	<key>StickerStudioSupportURL</key>
+	<string>$(EMJO_STUDIO_SUPPORT_URL)</string>
+	<key>StickerStudioAPIRoot</key>
+	<string>$(EMJO_STUDIO_ROOT)</string>
+	<key>StickerStudioCertificate</key>
+	<string>$(EMJO_STUDIO_CERTIFICATE)</string>
+	<key>StickerStudioPair</key>
+	<string>$(EMJO_STUDIO_PAIR)</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connect to the local sticker development server for testing.</string>
+	<key>StickerAppGroup</key>
+	<string>$(EMJO_APP_GROUP)</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

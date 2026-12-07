@@ -9,6 +9,7 @@ from server.providers import Providers
 from server.service import RuleError
 from server.settings import Settings
 from server.store import DemoStore
+from test_mvp import paddle_price
 
 
 @pytest.fixture
@@ -25,9 +26,15 @@ def account(tmp_path,monkeypatch):
         uid=service.current(sid)[1]['id']
         for key,value in {'PADDLE_PRODUCT_ID':'pro_test','PADDLE_WEBHOOK_SECRET':'test-hook',
                           'PADDLE_API_KEY':'test-key','PADDLE_PRICE_PACK_1_ID':'pri_one',
-                          'PADDLE_PRICE_PACK_3_ID':'pri_three','PADDLE_PRICE_PACK_5_ID':'pri_five',
+                          'PADDLE_PRICE_PACK_2_ID':'pri_two','PADDLE_PRICE_PACK_3_ID':'pri_three',
                           'PADDLE_PRICE_FIRST_PACK_UNLOCK_ID':'pri_first'}.items():
             monkeypatch.setenv(key,value)
+        amounts={'pri_one':1000,'pri_two':1899,'pri_three':1999}
+        def quote(method,path):
+            assert method=='GET' and path.startswith('/prices/')
+            price_id=path.rsplit('/',1)[1]
+            return paddle_price(price_id,amounts[price_id])
+        service.providers.paddle=quote
         yield service,client,sid,uid
 
 
@@ -44,11 +51,24 @@ def ready(service,sid,uid,jid,free=False):
 def pay(service,sid,product='PACK_3',jid=None,event='paid'):
     service.s.mode='live'
     checkout=service.checkout(sid,product,jid)
+    price_id=checkout['items'][0]['priceId']
+    amount={'PACK_1':'1000','PACK_2':'1899','PACK_3':'1999'}[product]
     data={'id':'txn_'+checkout['order_id'],'status':'completed','custom_data':checkout['customData'],
-          'items':[{'quantity':1,'price':{'id':checkout['items'][0]['priceId'],'product_id':'pro_test'}}],
-          'details':{'totals':{'total':'1999'}},'currency_code':'USD'}
+          'items':[{'quantity':1,'price':{'id':price_id,'product_id':'pro_test'}}],
+          'details':{'totals':{'total':amount}},'currency_code':'USD'}
     service.complete_payment(event,data)
     return checkout['order_id'],data
+
+
+def pay_legacy(service,uid,product,jid=None,order='historical-purchase'):
+    # Simulate a confirmed payment for a checkout created before the pricing change.
+    with service.store.transaction() as tx:
+        tx.put('orders',order,{'id':order,'user_id':uid,'job_id':jid,'product':product,
+                              'price_id':'pri_old','state':'PENDING','transaction_id':None,'created':service.clock()})
+    service.complete_payment('paid-'+order,{'id':'txn_'+order,'status':'completed','custom_data':{'emjo_order_id':order},
+        'items':[{'quantity':1,'price':{'id':'pri_old','product_id':'pro_test'}}],
+        'details':{'totals':{'total':'699'}},'currency_code':'USD'})
+    return order
 
 
 def test_existing_ready_work_uses_one_credit_and_queues_its_zip(account):
@@ -86,7 +106,7 @@ def test_balance_unlock_concurrency_is_idempotent(account):
     assert len(service.store.data['mail'])==1
 
 
-@pytest.mark.parametrize('product,quantity',[('PACK_1',1),('PACK_3',3),('PACK_5',5)])
+@pytest.mark.parametrize('product,quantity',[('PACK_1',1),('PACK_2',2),('PACK_3',3)])
 def test_bound_purchase_unlocks_exact_work_and_preserves_other_credits(account,product,quantity):
     service,_,sid,uid=account
     ready(service,sid,uid,'selected')
@@ -106,9 +126,9 @@ def test_bound_purchase_unlocks_exact_work_and_preserves_other_credits(account,p
 def test_two_paid_packages_bound_to_same_work_spend_only_one_credit(account):
     service,_,sid,uid=account
     ready(service,sid,uid,'selected')
-    one,_=pay(service,sid,'PACK_1','selected')
+    two,_=pay(service,sid,'PACK_2','selected')
     three,_=pay(service,sid,'PACK_3','selected','second-paid')
-    assert service.me(sid)['pack_balance']==3
+    assert service.me(sid)['pack_balance']==4
     assert service.me(sid)['pack_used']==1
     with service.store.transaction() as tx:
         assert tx.get('orders',three)['fulfillment']=='ALREADY_UNLOCKED'
@@ -116,17 +136,17 @@ def test_two_paid_packages_bound_to_same_work_spend_only_one_credit(account):
     # Refunding the unused top-up must leave the original work unlocked.
     service.refund('refund-topup','txn_'+three)
     assert service.job(sid,'selected')['unlocked']
-    assert service.me(sid)['pack_balance']==0
-    service.refund('refund-original','txn_'+one)
+    assert service.me(sid)['pack_balance']==1
+    service.refund('refund-original','txn_'+two)
     assert not service.job(sid,'selected')['unlocked']
 
 
 def test_refund_of_old_unlock_does_not_revoke_replacement_entitlement(account):
     service,_,sid,uid=account
     ready(service,sid,uid,'selected',True)
-    first,_=pay(service,sid,'FIRST_PACK_UNLOCK','selected')
+    first=pay_legacy(service,uid,'FIRST_PACK_UNLOCK','selected')
     service.refund('first-refund','txn_'+first)
-    replacement,_=pay(service,sid,'PACK_1','selected','replacement-paid')
+    replacement,_=pay(service,sid,'PACK_2','selected','replacement-paid')
     service.refund('first-refund-again','txn_'+first)
     assert service.job(sid,'selected')['unlocked']
     service.refund('replacement-refund','txn_'+replacement)
@@ -146,6 +166,55 @@ def test_bound_checkout_rejects_foreign_missing_and_unready_work(account):
     assert not service.store.data.get('orders')
 
 
+@pytest.mark.parametrize('overrides', [
+    {'unit_price': {'amount':'999','currency_code':'USD'}},
+    {'unit_price': {'amount':'1999','currency_code':'USD'}},
+    {'unit_price': {'amount':'1000','currency_code':'CNY'}},
+    {'unit_price_overrides': [{'country_codes':['CN'],'unit_price':{'amount':'1000','currency_code':'CNY'}}]},
+    {'status':'archived'},
+    {'billing_cycle':{'interval':'month','frequency':1}},
+])
+def test_new_checkout_blocks_wrong_paddle_prices_before_creating_an_order(account,overrides):
+    service,client,sid,_=account
+    service.s.mode='live'
+    service.providers.paddle=lambda method,path:{**paddle_price('pri_one',1000),**overrides}
+    result=client.post('/sticker/api/checkout',json={'product':'PACK_1'})
+    assert result.status_code==503 and result.json()['code']=='paddle_price_mismatch'
+    assert not service.account_history(sid)['orders']
+
+
+def test_repriced_order_keeps_its_original_paddle_price_for_settlement(account,monkeypatch):
+    service,_,sid,_=account
+    service.s.mode='live'
+    previous=service.checkout(sid,'PACK_3')
+    monkeypatch.setenv('PADDLE_PRICE_PACK_3_ID','pri_new_three')
+    service.providers.paddle=lambda method,path:paddle_price('pri_new_three',1999)
+    with pytest.raises(RuleError) as replaced:
+        service.checkout(sid,'PACK_3',order_id=previous['order_id'])
+    assert replaced.value.code=='order_price_changed'
+    order=service.account_history(sid)['orders'][0]
+    assert not order['can_resume_checkout'] and order['amount'] is None
+    service.complete_payment('already-started-payment',{'id':'txn_old','status':'completed',
+        'custom_data':previous['customData'],
+        'items':[{'quantity':1,'price':{'id':'pri_three','product_id':'pro_test'}}],
+        'details':{'totals':{'total':'1999'}},'currency_code':'USD'})
+    assert service.me(sid)['pack_balance']==3
+    assert service.account_history(sid)['orders'][0]['amount']==1999
+
+
+def test_captured_low_usd_total_is_reconciled_with_entitlement_and_review(account):
+    service,_,sid,_=account
+    service.s.mode='live'
+    order=service.checkout(sid,'PACK_1')
+    service.complete_payment('discounted-in-provider',{'id':'txn_low','status':'completed',
+        'custom_data':order['customData'],
+        'items':[{'quantity':1,'price':{'id':'pri_one','product_id':'pro_test'}}],
+        'details':{'totals':{'total':'999'}},'currency_code':'USD'})
+    settled=service.account_history(sid)['orders'][0]
+    assert (settled['state'],settled['amount'],service.me(sid)['pack_balance'])==('PAID',999,1)
+    assert settled['payment_issues']==['below_purchase_minimum']
+
+
 def test_missing_zip_or_zero_balance_never_spends(account):
     service,_,sid,uid=account
     ready(service,sid,uid,'selected')
@@ -161,10 +230,10 @@ def test_first_discount_does_not_block_regular_work_purchase(account):
     service,_,sid,uid=account
     ready(service,sid,uid,'first',True)
     ready(service,sid,uid,'second')
-    pay(service,sid,'FIRST_PACK_UNLOCK','first')
+    pay_legacy(service,uid,'FIRST_PACK_UNLOCK','first')
     options=service.job(sid,'second')['unlock_options']
     assert not options['first_offer_available'] and options['can_purchase_pack']
-    pay(service,sid,'PACK_1','second','normal-paid')
+    pay(service,sid,'PACK_2','second','normal-paid')
     assert all(service.job(sid,jid)['unlocked'] for jid in ('first','second'))
 
 
@@ -217,7 +286,7 @@ def test_refund_arriving_before_bound_completion_never_unlocks(account):
 def test_last_credit_cannot_unlock_two_different_works(account):
     service,_,sid,uid=account
     for jid in ('one','two'):ready(service,sid,uid,jid)
-    pay(service,sid,'PACK_1')
+    pay_legacy(service,uid,'PACK_1')
     def unlock(jid):
         try:return service.unlock(sid,jid)['unlocked']
         except RuleError as exc:
@@ -233,13 +302,13 @@ def test_last_credit_cannot_unlock_two_different_works(account):
 def test_reunlock_preserves_old_order_relation_and_uses_new_email_key(account):
     service,_,sid,uid=account
     ready(service,sid,uid,'selected')
-    old,_=pay(service,sid,'PACK_1')
+    old=pay_legacy(service,uid,'PACK_1')
     service.unlock(sid,'selected')
     sent=[]
     service.providers.email=lambda *args:sent.append(args) or 'mail-'+str(len(sent))
     service.mail_once()
     service.refund('refund-old','txn_'+old)
-    new,_=pay(service,sid,'PACK_1',event='new-payment')
+    new,_=pay(service,sid,'PACK_2',event='new-payment')
     service.unlock(sid,'selected')
     service.mail_once();service.mail_once()
     assert len(sent)==2 and sent[0][-2]!=sent[1][-2]

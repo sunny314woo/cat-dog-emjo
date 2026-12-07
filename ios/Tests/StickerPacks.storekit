@@ -1,0 +1,92 @@
+{
+  "identifier": "0E61946A-1781-4D04-8A57-B2FBD404C1C1",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "10.00",
+      "familyShareable": false,
+      "internalID": "1626000001",
+      "localizations": [
+        {
+          "description": "Use one credit to create or unlock a set of nine stickers.",
+          "displayName": "1 sticker set credit",
+          "locale": "en_US"
+        },
+        {
+          "description": "每套额度可制作或解锁一份九张贴纸。",
+          "displayName": "1 套贴纸额度",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "每套額度可製作或解鎖一份九張貼圖。",
+          "displayName": "1 套貼圖額度",
+          "locale": "zh_TW"
+        }
+      ],
+      "productID": "uk.wisteriasoftware.emjo.pack.1",
+      "referenceName": "1 sticker set credit",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "18.99",
+      "familyShareable": false,
+      "internalID": "1626000002",
+      "localizations": [
+        {
+          "description": "Use one credit to create or unlock a set of nine stickers.",
+          "displayName": "2 sticker set credits",
+          "locale": "en_US"
+        },
+        {
+          "description": "每套额度可制作或解锁一份九张贴纸。",
+          "displayName": "2 套贴纸额度",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "每套額度可製作或解鎖一份九張貼圖。",
+          "displayName": "2 套貼圖額度",
+          "locale": "zh_TW"
+        }
+      ],
+      "productID": "uk.wisteriasoftware.emjo.pack.2",
+      "referenceName": "2 sticker set credits",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "1626000003",
+      "localizations": [
+        {
+          "description": "Use one credit to create or unlock a set of nine stickers.",
+          "displayName": "3 sticker set credits",
+          "locale": "en_US"
+        },
+        {
+          "description": "每套额度可制作或解锁一份九张贴纸。",
+          "displayName": "3 套贴纸额度",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "每套額度可製作或解鎖一份九張貼圖。",
+          "displayName": "3 套貼圖額度",
+          "locale": "zh_TW"
+        }
+      ],
+      "productID": "uk.wisteriasoftware.emjo.pack.3",
+      "referenceName": "3 sticker set credits",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

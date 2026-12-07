@@ -1,0 +1,854 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7DF189E55340047815764B2D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8F1FE8EF175066F7B8274720 /* PrivacyInfo.xcprivacy */; };
+		DC034DBE13CD3327C95AED09 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4AEE19A1F0E80310B64C9053 /* PrivacyInfo.xcprivacy */; };
+		0A0C574681C25F1C5C314DA4 /* MyPetStickersApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE86C83870CD4DC95399E8DA /* MyPetStickersApp.swift */; };
+		0B30D7C06EE91DC2E93C04A5 /* DemoCat in Resources */ = {isa = PBXBuildFile; fileRef = 526BBDE251C8D223D57EA028 /* DemoCat */; };
+		12283EF9865DE7C29C90482C /* Shell.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9779CCD5A7F2EE6C5F4A8190 /* Shell.xcstrings */; };
+		12E2E70A00F9ADB03390D232 /* StudioModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269B8F2BC19DFFC27E2AF83A /* StudioModel.swift */; };
+		19092DFA1095AAA252378F39 /* StickerPacks.storekit in Resources */ = {isa = PBXBuildFile; fileRef = E6DCB1F11C0A33D054AAA671 /* StickerPacks.storekit */; };
+		1DE6B26C855439BEE70B2D63 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43324708EA3B5AF70BC0D41B /* Foundation.framework */; };
+		1E14A9CC0EEED2A6647D065B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43324708EA3B5AF70BC0D41B /* Foundation.framework */; };
+		2072C37CD805A455FB423B30 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B16B5546B78A1428BAEEA0C8 /* Assets.xcassets */; };
+		290020BD3FD4E2E7E092BA1B /* StudioStoreKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3649CC48CA9CE66F42504E /* StudioStoreKitTests.swift */; };
+		D342ACD3979AEAF3DFA6B3F8 /* StudioRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4601957C0BE0B8B5F26E0D89 /* StudioRoutingTests.swift */; };
+		2FD9EA19F02E30854F65F69A /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9618644C99EE5E7832AE25 /* StudioView.swift */; };
+		30AB915398546EE9237A24D5 /* StickerHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2881311960B61D705E4D097E /* StickerHome.swift */; };
+		4AC95E0F01CBE7C36099FC88 /* StudioWorksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC23A598207CCD9711B2A183 /* StudioWorksTests.swift */; };
+		54FB0D307470B2CBE08DECD1 /* StickerFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570D0BE6F84AE52BBEA4BD10 /* StickerFlowTests.swift */; };
+		62929A3351915E40EC05794B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43324708EA3B5AF70BC0D41B /* Foundation.framework */; };
+		63AEB0056498C467718C7DE8 /* CreateFlow.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C8FF271BEECDCD5843575607 /* CreateFlow.xcstrings */; };
+		6F20BC9B2B8126A7A7286FE7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE062AF507C3FF01B0F1E73A /* Localizable.xcstrings */; };
+		782159B1D20AF28C80692E55 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9137371BC5838FCCB84CDB75 /* InfoPlist.xcstrings */; };
+		7D24B503EF3BE324ABCC25E7 /* StickerLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06F6C058A1AF8CAC684A180 /* StickerLibraryTests.swift */; };
+		7D27E0BFED425D8EC40A329A /* StudioStoreKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493859DD9DE63F9B0A516140 /* StudioStoreKit.swift */; };
+		80B1CF5817071478D599E905 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88194952C976E68E790EEDC9 /* Assets.xcassets */; };
+		94548C3BF49C9A34A89A21A8 /* Works.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DA864151AAFF721AF79932BA /* Works.xcstrings */; };
+		9D3266809288B1C45FAEEA2F /* Studio.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5F352B324721501622F87EBF /* Studio.xcstrings */; };
+		A10DC9E1D2CEF904264BD6CF /* StudioCommerceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D55710349331DD282DF8C41 /* StudioCommerceTests.swift */; };
+		8D2A975675E9B845938A8BD7 /* StudioAccountDeletionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A42695B0E1DF5940995757D /* StudioAccountDeletionTests.swift */; };
+		A77E939458916A9230517671 /* Purchases.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 812F18A8DD9A84DD46623E2F /* Purchases.xcstrings */; };
+		87BC6D712DE1819699D31399 /* AccountPrivacy.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2C99E9CFB12F6FF5BD0A3E1C /* AccountPrivacy.xcstrings */; };
+		AAFACC9BEB54C8761E5545FE /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9137371BC5838FCCB84CDB75 /* InfoPlist.xcstrings */; };
+		C12C743B88B4F9DE8717C614 /* StudioAccountCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0FC964F743321280B437D5 /* StudioAccountCenter.swift */; };
+		C5BCEE820B095D8753DC8318 /* StudioAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0489F5845A9540A2A2A50122 /* StudioAPI.swift */; };
+		BAF28983B1AA29DA0038CF02 /* StudioRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FEC30D7038C13061B3C1BBA /* StudioRouting.swift */; };
+		C6169A00F7A6AEC9EE3839B0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43324708EA3B5AF70BC0D41B /* Foundation.framework */; };
+		CB4CE83D8AB7CA0E85619470 /* StickerLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ABB0AF55E7EEB7219DBA6DF /* StickerLibrary.swift */; };
+		D24F2663CABC60460EC4D200 /* MessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E2F32D25E0A3A0503693383 /* MessagesViewController.swift */; };
+		D34C4FDE15A62514A8EC5E45 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE062AF507C3FF01B0F1E73A /* Localizable.xcstrings */; };
+		DF84A029C11C98413EFFA92C /* StudioCreationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2818DF6C4741DDCFC21C1C1F /* StudioCreationTests.swift */; };
+		DFB4F139643A7545296F6F02 /* StudioDevelopment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70601C16D5C972A6AB9F4F3C /* StudioDevelopment.swift */; };
+		FAD71223CB5EF6A3E8599E73 /* StudioWorksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820868339F8AAC0916576154 /* StudioWorksView.swift */; };
+		FC2FC180CEBC0E6C99D1A679 /* PetMessages.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 540A5CB387DA99BDFAF4B5AC /* PetMessages.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FDFF0508C59C423D16A225AB /* StickerLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ABB0AF55E7EEB7219DBA6DF /* StickerLibrary.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1CC36EBA4DA1D0A3C25FB7BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 069DB7FB5A594F20BCF8D42A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC341CB3BDA0DAF4CACAB11D;
+			remoteInfo = PetMessages;
+		};
+		543C9A461522342151167669 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 069DB7FB5A594F20BCF8D42A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 679FDD577F25040FA3B31A01;
+			remoteInfo = MyPetStickers;
+		};
+		78562875A5433A8A1962D91D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 069DB7FB5A594F20BCF8D42A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 679FDD577F25040FA3B31A01;
+			remoteInfo = MyPetStickers;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9C03E2BBE32E9A2EBB2E5F5D /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				FC2FC180CEBC0E6C99D1A679 /* PetMessages.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		8F1FE8EF175066F7B8274720 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4AEE19A1F0E80310B64C9053 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0489F5845A9540A2A2A50122 /* StudioAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioAPI.swift; sourceTree = "<group>"; };
+		4FEC30D7038C13061B3C1BBA /* StudioRouting.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioRouting.swift; sourceTree = "<group>"; };
+		0A9618644C99EE5E7832AE25 /* StudioView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
+		1D55710349331DD282DF8C41 /* StudioCommerceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioCommerceTests.swift; sourceTree = "<group>"; };
+		2A42695B0E1DF5940995757D /* StudioAccountDeletionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioAccountDeletionTests.swift; sourceTree = "<group>"; };
+		222DF3B08CD5E41D8FF784D1 /* StickerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StickerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		269B8F2BC19DFFC27E2AF83A /* StudioModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioModel.swift; sourceTree = "<group>"; };
+		26A5CF76D6DF0A73991F6CE8 /* StickerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StickerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2818DF6C4741DDCFC21C1C1F /* StudioCreationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioCreationTests.swift; sourceTree = "<group>"; };
+		2881311960B61D705E4D097E /* StickerHome.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StickerHome.swift; sourceTree = "<group>"; };
+		3F8ECF68B6EBBEDE4FBA41DC /* StickerLibrary.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = StickerLibrary.entitlements; sourceTree = "<group>"; };
+		43324708EA3B5AF70BC0D41B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		493859DD9DE63F9B0A516140 /* StudioStoreKit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioStoreKit.swift; sourceTree = "<group>"; };
+		4A0FC964F743321280B437D5 /* StudioAccountCenter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioAccountCenter.swift; sourceTree = "<group>"; };
+		4C3649CC48CA9CE66F42504E /* StudioStoreKitTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioStoreKitTests.swift; sourceTree = "<group>"; };
+		4601957C0BE0B8B5F26E0D89 /* StudioRoutingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioRoutingTests.swift; sourceTree = "<group>"; };
+		4E2F32D25E0A3A0503693383 /* MessagesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		526BBDE251C8D223D57EA028 /* DemoCat */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = DemoCat; sourceTree = "<group>"; };
+		540A5CB387DA99BDFAF4B5AC /* PetMessages.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PetMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		570D0BE6F84AE52BBEA4BD10 /* StickerFlowTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StickerFlowTests.swift; sourceTree = "<group>"; };
+		5F352B324721501622F87EBF /* Studio.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Studio.xcstrings; sourceTree = "<group>"; };
+		60EA167D87B397DD57F59F1F /* MyPetStickers.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyPetStickers.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6ABB0AF55E7EEB7219DBA6DF /* StickerLibrary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StickerLibrary.swift; sourceTree = "<group>"; };
+		70601C16D5C972A6AB9F4F3C /* StudioDevelopment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioDevelopment.swift; sourceTree = "<group>"; };
+		812F18A8DD9A84DD46623E2F /* Purchases.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Purchases.xcstrings; sourceTree = "<group>"; };
+		2C99E9CFB12F6FF5BD0A3E1C /* AccountPrivacy.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = AccountPrivacy.xcstrings; sourceTree = "<group>"; };
+		820868339F8AAC0916576154 /* StudioWorksView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioWorksView.swift; sourceTree = "<group>"; };
+		88194952C976E68E790EEDC9 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9137371BC5838FCCB84CDB75 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		9779CCD5A7F2EE6C5F4A8190 /* Shell.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Shell.xcstrings; sourceTree = "<group>"; };
+		AE062AF507C3FF01B0F1E73A /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B16B5546B78A1428BAEEA0C8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BE86C83870CD4DC95399E8DA /* MyPetStickersApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MyPetStickersApp.swift; sourceTree = "<group>"; };
+		C8FF271BEECDCD5843575607 /* CreateFlow.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = CreateFlow.xcstrings; sourceTree = "<group>"; };
+		C9C3CE363988CDEC3734793B /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CC23A598207CCD9711B2A183 /* StudioWorksTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioWorksTests.swift; sourceTree = "<group>"; };
+		DA864151AAFF721AF79932BA /* Works.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Works.xcstrings; sourceTree = "<group>"; };
+		E06F6C058A1AF8CAC684A180 /* StickerLibraryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StickerLibraryTests.swift; sourceTree = "<group>"; };
+		E6DCB1F11C0A33D054AAA671 /* StickerPacks.storekit */ = {isa = PBXFileReference; includeInIndex = 1; path = StickerPacks.storekit; sourceTree = "<group>"; };
+		FA876C018C24EAC3A33C8283 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		77E9BFF939E6B93DE2C0C5F2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6169A00F7A6AEC9EE3839B0 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		86A1550C0B117C75EAC6FF6E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DE6B26C855439BEE70B2D63 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1A073AA52F64F6EEED79BB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E14A9CC0EEED2A6647D065B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC43A80E7E7D43CB7300E22D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62929A3351915E40EC05794B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F088B9259C3D489BD7A312D /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				43324708EA3B5AF70BC0D41B /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		21D9AD71CE5B0F8E6B12D3C5 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				6ABB0AF55E7EEB7219DBA6DF /* StickerLibrary.swift */,
+				3F8ECF68B6EBBEDE4FBA41DC /* StickerLibrary.entitlements */,
+				AE062AF507C3FF01B0F1E73A /* Localizable.xcstrings */,
+				9137371BC5838FCCB84CDB75 /* InfoPlist.xcstrings */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		41823DD6788D73F547229043 = {
+			isa = PBXGroup;
+			children = (
+				79170EB1A86BE72682B248B4 /* Products */,
+				FEB5ED75049F3FFAE4B31B45 /* Frameworks */,
+				7E5F2F9BDD346EED05E8E51E /* App */,
+				21D9AD71CE5B0F8E6B12D3C5 /* Shared */,
+				C6F34F0BCA62FE42BDD50D4D /* Messages */,
+				B2244A9DB8F2864DB8D6AECF /* Tests */,
+				ADA24EA11BE9D00D724D3832 /* UITests */,
+			);
+			sourceTree = "<group>";
+		};
+		79170EB1A86BE72682B248B4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				60EA167D87B397DD57F59F1F /* MyPetStickers.app */,
+				540A5CB387DA99BDFAF4B5AC /* PetMessages.appex */,
+				222DF3B08CD5E41D8FF784D1 /* StickerTests.xctest */,
+				26A5CF76D6DF0A73991F6CE8 /* StickerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7E5F2F9BDD346EED05E8E51E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BE86C83870CD4DC95399E8DA /* MyPetStickersApp.swift */,
+				88194952C976E68E790EEDC9 /* Assets.xcassets */,
+				4AEE19A1F0E80310B64C9053 /* PrivacyInfo.xcprivacy */,
+				FA876C018C24EAC3A33C8283 /* Info.plist */,
+				526BBDE251C8D223D57EA028 /* DemoCat */,
+				2881311960B61D705E4D097E /* StickerHome.swift */,
+				70601C16D5C972A6AB9F4F3C /* StudioDevelopment.swift */,
+				0489F5845A9540A2A2A50122 /* StudioAPI.swift */,
+				4FEC30D7038C13061B3C1BBA /* StudioRouting.swift */,
+				269B8F2BC19DFFC27E2AF83A /* StudioModel.swift */,
+				0A9618644C99EE5E7832AE25 /* StudioView.swift */,
+				5F352B324721501622F87EBF /* Studio.xcstrings */,
+				4A0FC964F743321280B437D5 /* StudioAccountCenter.swift */,
+				820868339F8AAC0916576154 /* StudioWorksView.swift */,
+				DA864151AAFF721AF79932BA /* Works.xcstrings */,
+				9779CCD5A7F2EE6C5F4A8190 /* Shell.xcstrings */,
+				C8FF271BEECDCD5843575607 /* CreateFlow.xcstrings */,
+				493859DD9DE63F9B0A516140 /* StudioStoreKit.swift */,
+				812F18A8DD9A84DD46623E2F /* Purchases.xcstrings */,
+				2C99E9CFB12F6FF5BD0A3E1C /* AccountPrivacy.xcstrings */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		ADA24EA11BE9D00D724D3832 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				570D0BE6F84AE52BBEA4BD10 /* StickerFlowTests.swift */,
+				1D55710349331DD282DF8C41 /* StudioCommerceTests.swift */,
+				2A42695B0E1DF5940995757D /* StudioAccountDeletionTests.swift */,
+				CC23A598207CCD9711B2A183 /* StudioWorksTests.swift */,
+				2818DF6C4741DDCFC21C1C1F /* StudioCreationTests.swift */,
+			);
+			name = UITests;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		B2244A9DB8F2864DB8D6AECF /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				E06F6C058A1AF8CAC684A180 /* StickerLibraryTests.swift */,
+				E6DCB1F11C0A33D054AAA671 /* StickerPacks.storekit */,
+				4C3649CC48CA9CE66F42504E /* StudioStoreKitTests.swift */,
+				4601957C0BE0B8B5F26E0D89 /* StudioRoutingTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		C6F34F0BCA62FE42BDD50D4D /* Messages */ = {
+			isa = PBXGroup;
+			children = (
+				4E2F32D25E0A3A0503693383 /* MessagesViewController.swift */,
+				B16B5546B78A1428BAEEA0C8 /* Assets.xcassets */,
+				8F1FE8EF175066F7B8274720 /* PrivacyInfo.xcprivacy */,
+				C9C3CE363988CDEC3734793B /* Info.plist */,
+			);
+			name = Messages;
+			path = Messages;
+			sourceTree = "<group>";
+		};
+		FEB5ED75049F3FFAE4B31B45 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0F088B9259C3D489BD7A312D /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1B2B377592B53D1BA9E2AF5A /* StickerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFCB4A87659AE32D7B6B2C49 /* Build configuration list for PBXNativeTarget "StickerUITests" */;
+			buildPhases = (
+				0ECD083015ED22C14463FEC1 /* Sources */,
+				EC43A80E7E7D43CB7300E22D /* Frameworks */,
+				E12BAC3DCE6B1C37259D8015 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				23173EB035C356F027537FA1 /* PBXTargetDependency */,
+			);
+			name = StickerUITests;
+			productName = StickerUITests;
+			productReference = 26A5CF76D6DF0A73991F6CE8 /* StickerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		3EC923B66952D10DEF782204 /* StickerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 564D748A6F27831D0D5D0163 /* Build configuration list for PBXNativeTarget "StickerTests" */;
+			buildPhases = (
+				34FDB5EF7F50B264AF9C3FAB /* Sources */,
+				77E9BFF939E6B93DE2C0C5F2 /* Frameworks */,
+				30BFAD6FC162D2D1A931CD39 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F9AEC925E304B265699BFB9A /* PBXTargetDependency */,
+			);
+			name = StickerTests;
+			productName = StickerTests;
+			productReference = 222DF3B08CD5E41D8FF784D1 /* StickerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		679FDD577F25040FA3B31A01 /* MyPetStickers */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F369F84FDBB57ED6DCA8F72 /* Build configuration list for PBXNativeTarget "MyPetStickers" */;
+			buildPhases = (
+				DFA0E4BFFF7D6A996BB44C3F /* Sources */,
+				86A1550C0B117C75EAC6FF6E /* Frameworks */,
+				FA7E33931EB4DA84C05D7D9E /* Resources */,
+				9C03E2BBE32E9A2EBB2E5F5D /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A59D84E95A057C2FB7625A08 /* PBXTargetDependency */,
+			);
+			name = MyPetStickers;
+			productName = MyPetStickers;
+			productReference = 60EA167D87B397DD57F59F1F /* MyPetStickers.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DC341CB3BDA0DAF4CACAB11D /* PetMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 943F049A9CC199A1A9FFEAC0 /* Build configuration list for PBXNativeTarget "PetMessages" */;
+			buildPhases = (
+				6847CBD98C2AB22DB51A634F /* Sources */,
+				C1A073AA52F64F6EEED79BB7 /* Frameworks */,
+				A3817D019DB7D80D7EF8419C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PetMessages;
+			productName = PetMessages;
+			productReference = 540A5CB387DA99BDFAF4B5AC /* PetMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		069DB7FB5A594F20BCF8D42A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1B2B377592B53D1BA9E2AF5A = {
+						TestTargetID = 679FDD577F25040FA3B31A01;
+					};
+					3EC923B66952D10DEF782204 = {
+						TestTargetID = 679FDD577F25040FA3B31A01;
+					};
+				};
+			};
+			buildConfigurationList = 700CDAE56ED57EE1D4EA490A /* Build configuration list for PBXProject "MyPetStickers" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = 41823DD6788D73F547229043;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 79170EB1A86BE72682B248B4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				679FDD577F25040FA3B31A01 /* MyPetStickers */,
+				DC341CB3BDA0DAF4CACAB11D /* PetMessages */,
+				3EC923B66952D10DEF782204 /* StickerTests */,
+				1B2B377592B53D1BA9E2AF5A /* StickerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		30BFAD6FC162D2D1A931CD39 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19092DFA1095AAA252378F39 /* StickerPacks.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3817D019DB7D80D7EF8419C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2072C37CD805A455FB423B30 /* Assets.xcassets in Resources */,
+				7DF189E55340047815764B2D /* PrivacyInfo.xcprivacy in Resources */,
+				D34C4FDE15A62514A8EC5E45 /* Localizable.xcstrings in Resources */,
+				AAFACC9BEB54C8761E5545FE /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E12BAC3DCE6B1C37259D8015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA7E33931EB4DA84C05D7D9E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80B1CF5817071478D599E905 /* Assets.xcassets in Resources */,
+				DC034DBE13CD3327C95AED09 /* PrivacyInfo.xcprivacy in Resources */,
+				0B30D7C06EE91DC2E93C04A5 /* DemoCat in Resources */,
+				6F20BC9B2B8126A7A7286FE7 /* Localizable.xcstrings in Resources */,
+				782159B1D20AF28C80692E55 /* InfoPlist.xcstrings in Resources */,
+				9D3266809288B1C45FAEEA2F /* Studio.xcstrings in Resources */,
+				94548C3BF49C9A34A89A21A8 /* Works.xcstrings in Resources */,
+				12283EF9865DE7C29C90482C /* Shell.xcstrings in Resources */,
+				63AEB0056498C467718C7DE8 /* CreateFlow.xcstrings in Resources */,
+				A77E939458916A9230517671 /* Purchases.xcstrings in Resources */,
+				87BC6D712DE1819699D31399 /* AccountPrivacy.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0ECD083015ED22C14463FEC1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54FB0D307470B2CBE08DECD1 /* StickerFlowTests.swift in Sources */,
+				A10DC9E1D2CEF904264BD6CF /* StudioCommerceTests.swift in Sources */,
+				8D2A975675E9B845938A8BD7 /* StudioAccountDeletionTests.swift in Sources */,
+				4AC95E0F01CBE7C36099FC88 /* StudioWorksTests.swift in Sources */,
+				DF84A029C11C98413EFFA92C /* StudioCreationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		34FDB5EF7F50B264AF9C3FAB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D24B503EF3BE324ABCC25E7 /* StickerLibraryTests.swift in Sources */,
+				290020BD3FD4E2E7E092BA1B /* StudioStoreKitTests.swift in Sources */,
+				D342ACD3979AEAF3DFA6B3F8 /* StudioRoutingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6847CBD98C2AB22DB51A634F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D24F2663CABC60460EC4D200 /* MessagesViewController.swift in Sources */,
+				CB4CE83D8AB7CA0E85619470 /* StickerLibrary.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFA0E4BFFF7D6A996BB44C3F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A0C574681C25F1C5C314DA4 /* MyPetStickersApp.swift in Sources */,
+				FDFF0508C59C423D16A225AB /* StickerLibrary.swift in Sources */,
+				30AB915398546EE9237A24D5 /* StickerHome.swift in Sources */,
+				DFB4F139643A7545296F6F02 /* StudioDevelopment.swift in Sources */,
+				C5BCEE820B095D8753DC8318 /* StudioAPI.swift in Sources */,
+				BAF28983B1AA29DA0038CF02 /* StudioRouting.swift in Sources */,
+				12E2E70A00F9ADB03390D232 /* StudioModel.swift in Sources */,
+				2FD9EA19F02E30854F65F69A /* StudioView.swift in Sources */,
+				C12C743B88B4F9DE8717C614 /* StudioAccountCenter.swift in Sources */,
+				FAD71223CB5EF6A3E8599E73 /* StudioWorksView.swift in Sources */,
+				7D27E0BFED425D8EC40A329A /* StudioStoreKit.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		23173EB035C356F027537FA1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = MyPetStickers;
+			target = 679FDD577F25040FA3B31A01 /* MyPetStickers */;
+			targetProxy = 78562875A5433A8A1962D91D /* PBXContainerItemProxy */;
+		};
+		A59D84E95A057C2FB7625A08 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PetMessages;
+			target = DC341CB3BDA0DAF4CACAB11D /* PetMessages */;
+			targetProxy = 1CC36EBA4DA1D0A3C25FB7BC /* PBXContainerItemProxy */;
+		};
+		F9AEC925E304B265699BFB9A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = MyPetStickers;
+			target = 679FDD577F25040FA3B31A01 /* MyPetStickers */;
+			targetProxy = 543C9A461522342151167669 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		17DD671360E83E5F116D3A74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = RD2D85V483;
+				EMJO_APP_GROUP = "group.$(EMJO_BASE_BUNDLE_ID)";
+				EMJO_BASE_BUNDLE_ID = uk.wisteriasoftware.emjo.prototype;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3292405C4FBA57265824A634 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared/StickerLibrary.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Messages/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID).MessagesExtension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = Shared/StickerNotifications.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4E256E24D7079BB9A28CD1DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared/StickerLibrary.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Shared/StickerNotifications.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		74EBA3E2FA4FF8C21096C736 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID).UITests";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MyPetStickers;
+			};
+			name = Debug;
+		};
+		7AAB37112477B02AC7AE21F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared/StickerLibrary.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Shared/StickerNotifications.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		84266642823917C66FEC7CAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID).Tests";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyPetStickers.app/MyPetStickers";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		963F624EF961DE7A693AED73 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID).UITests";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MyPetStickers;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AED8B3791B349A16393507E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared/StickerLibrary.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Messages/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID).MessagesExtension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = Shared/StickerNotifications.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AEDB1860D49A254974B27A6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = RD2D85V483;
+				EMJO_APP_GROUP = "group.$(EMJO_BASE_BUNDLE_ID)";
+				EMJO_BASE_BUNDLE_ID = uk.wisteriasoftware.emjo.prototype;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E3F9CAFE6DB9F6A562110AFF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(EMJO_BASE_BUNDLE_ID).Tests";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyPetStickers.app/MyPetStickers";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F369F84FDBB57ED6DCA8F72 /* Build configuration list for PBXNativeTarget "MyPetStickers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7AAB37112477B02AC7AE21F5 /* Release */,
+				4E256E24D7079BB9A28CD1DC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		564D748A6F27831D0D5D0163 /* Build configuration list for PBXNativeTarget "StickerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84266642823917C66FEC7CAE /* Release */,
+				E3F9CAFE6DB9F6A562110AFF /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700CDAE56ED57EE1D4EA490A /* Build configuration list for PBXProject "MyPetStickers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEDB1860D49A254974B27A6C /* Debug */,
+				17DD671360E83E5F116D3A74 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		943F049A9CC199A1A9FFEAC0 /* Build configuration list for PBXNativeTarget "PetMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3292405C4FBA57265824A634 /* Release */,
+				AED8B3791B349A16393507E7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFCB4A87659AE32D7B6B2C49 /* Build configuration list for PBXNativeTarget "StickerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				963F624EF961DE7A693AED73 /* Release */,
+				74EBA3E2FA4FF8C21096C736 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 069DB7FB5A594F20BCF8D42A /* Project object */;
+}

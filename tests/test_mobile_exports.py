@@ -88,3 +88,21 @@ def test_delivery_zip_contains_nine_transparent_files_in_every_format(tmp_path):
     import pytest
     with pytest.raises(ValueError):build_delivery_archive(tmp_path)
     assert (tmp_path/'stickers.zip').read_bytes()==original
+
+
+def test_clipped_provider_canvas_is_rejected_before_export(tmp_path):
+    from PIL import ImageDraw
+    import pytest
+    from server.imaging import prepare_pack, validate_canvas_edges
+
+    with Image.open(ROOT/'assets/cat-grid.png') as source:
+        image = source.convert('RGBA')
+    draw = ImageDraw.Draw(image)
+    draw.point((0, 0), fill='black')
+    validate_canvas_edges(image)
+    draw.line((0, 10, 0, 30), fill='black')
+    encoded = BytesIO()
+    image.save(encoded, 'PNG')
+    with pytest.raises(ValueError, match='画布外缘'):
+        prepare_pack(encoded.getvalue(), tmp_path, reject_clipped_canvas=True)
+    assert not (tmp_path/'stickers.zip').exists()

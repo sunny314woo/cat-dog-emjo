@@ -32,8 +32,8 @@
 | --- | --- |
 | 邮箱与免费体验 | 正式制作前先验证邮箱；同一规范化邮箱一次免费体验，任选两张正式贴纸下载、分享。 |
 | 两阶段制作 | 原照生成一张四风格母图；选中后，由原照加一张风格参考生成九宫格，共两次生图。 |
-| 原套解锁 | 付款解锁已有同一套九张，不重复生图、不额外增加新制作余额；合法全额优惠完成订单正常交付。 |
-| 套数额度 | 可购买 1／3／5 套额度，每套九张；每份已有作品可使用 1 套额度解锁，也可新制作 1 套。绑定作品购买时先解锁该作品，其余额度保留；首次优惠资格单独判断。未配置支付或未取得实时报价的套餐隐藏。 |
+| 原套解锁 | 用 1 套余额解锁已有的九张。由作品发起新购时使用 1 套，其余留在账户。历史合法优惠订单照常交付。 |
+| 套数额度 | 新购 1／2／3 套额度，美元基准价 $10.00／$18.99／$19.99。每份作品九张，可以用 1 套余额制作或解锁。绑定作品购买时先解锁该作品，其余额度保留。缺少支付配置或实时报价的套餐隐藏。 |
 | 设置与分享 | 作品显示缩略图、编号、独立解锁状态及来源订单；订单显示实际结算金额、已购／已用／剩余套数和关联作品。零余额不影响已解锁作品下载；分享底色用于检查透明区域。 |
 | 交付 | 同一套九张的多尺寸 PNG、静态 GIF、WebP、整套 ZIP 与邮件交付。 |
 | 提示词 | 当前执行版本 `v0.9-human-silhouette`，强化人物辨识、动作与视角差异、双眼协调、衣物完整轮廓。部署不等于实图质量验收。 |
@@ -50,8 +50,8 @@
 2. 一次生成 2×2 四风格预览，程序裁成四张供选择。十三种候选风格全部保留，当前界面展示其中四种。
 3. 以原照片和选中的单张风格参考生成一张九宫格；不同时注入四种画风，不开放自由 Prompt，不逐张 AI 补画。
 4. 本地处理透明背景、分离完整主体、缩放排版，按配字选项叠加固定文案，提供保护预览。
-5. 首次体验可任选两张，确认后锁定选择；优惠付款或使用 1 套已有额度后解锁同一套全部九张并排队邮件交付。首套优惠限一次，其他作品仍可普通单套购买或使用额度解锁。
-6. 后续新制作使用 1 套额度，技术失败退回。账户可多次购买 1／3／5 套；每笔额度订单记录已用、预留、剩余及使用去向。同邮箱换设备、重新登录或清除浏览器记录不会重置免费资格。
+5. 首次体验可任选两张，确认后锁定选择。用 1 套余额或从作品页购买套餐，解锁同一套全部九张并排队邮件交付。
+6. 后续新制作使用 1 套额度，技术失败退回。账户可多次购买 1／2／3 套。每笔额度订单记录已用、预留、剩余及使用去向。同邮箱换设备、重新登录或清除浏览器记录不会重置免费资格。
 
 需求基线为 [V2.3 整理稿](docs/PROJECT_OVERVIEW.md)，冲突处依次采用后续明确决定：[两阶段制作](docs/product/IMPLEMENTATION_2026-10-03.md)、[邮箱前置与保留策略](docs/product/DECISIONS_2026-10-18.md)、[透明与表现力要求](docs/product/QUALITY_REVISION_2026-10-18.md)。历史文档中匿名生成、固定样例代替个性化预览、未付款24小时删除等旧规则不作为当前流程。
 
@@ -76,13 +76,35 @@ EMJO_DATA_DIR=.local-data EMJO_PUBLIC_URL=http://127.0.0.1:4173/sticker .venv/bi
 
 打开 [http://127.0.0.1:4173/sticker/](http://127.0.0.1:4173/sticker/)。本地示例验证码为 `123456`。
 
-`tools/run_local.py` 强制使用 `demo`：固定样例用于验证交互，不根据新上传照片调用真实模型，不收款、不发送邮件。数据写入私有 `.local-data/`。完整流程依赖 FastAPI 接口，不能只运行 `http.server` 或直接打开 HTML。
+`tools/run_local.py` 默认使用 `demo`，用固定样例验证交互。数据写入私有 `.local-data/`。完整流程依赖 FastAPI 接口。
 
 样例导出也需要中文字体。macOS 可使用系统 PingFang／STHeiti，Linux 可安装 Noto CJK；其他环境通过 `EMJO_FONT_PATH` 指向可用中文字体文件。缺少字体时导出会报错，不能用缺字图片交付。
 
 本地示例不需要 MySQL、服务密钥或抠图模型。请勿让本地进程沿用生产数据目录。
 
 使用 `Ctrl+C` 停止服务。需要保留本地生成的调试素材时，可在启动命令前增加 `EMJO_DEBUG_RETAIN_ASSETS=true`；这仅影响当前进程，不会修改服务器设置。
+
+### 本机真实生图
+
+```bash
+.venv/bin/python tools/run_local.py --test --provider openai
+```
+
+打开 [本机生图测试](http://127.0.0.1:4174/sticker/)。启动器读取 Git 忽略的 `.env.image-test`，OpenAI 使用其中的 `OPENAI_API_KEY`。选择火山方舟时将参数换成 `--provider volcengine`，并提供对应的 `VOLCENGINE_*` 设置。每家服务商使用自己的本地测试数据目录和浏览器会话。
+
+测试时上传 1–3 张照片，先生成四风格母图，再用原照片和选中的一张风格参考生成九宫格。完成后直接下载九张和 ZIP，跳过邮箱验证、下单和套数扣减。两阶段各调用一次所选服务商的 API，放弃风格预览时也可能已经产生第一阶段费用。
+
+制作人像时，将「制作对象」选为「人物 · 自然美化」。社交套会先建立统一的人像美化基准，再给出柔光人像插画、都市动画、3D 漫剧和复古彩漫四个画风。宠物入口提供自己的四种画风，包括写实原照感。
+
+本机测试的「作品档案」按制作时间显示每套已生成的素材，包括四风格母图、单张预览、模型九宫格、透明母图、成品和 ZIP。取消、失败或预览到期时，已生成的图片继续保留。素材位于对应服务商的私有 `.local-data/image-test-<provider>/jobs/<作品 ID>/`，网页档案按当前浏览器会话查看。上传原照在制作结束、取消或预览到期后清理。
+
+可用「照片与套组」「四个画风」「成品」往返查看已有步骤。画风确认后，点任一预览可看原尺寸大图。点「再做一套」会回到第一步，同一页面仍可使用当次上传的照片。刷新或关页后，制作新套需重新上传原照。
+
+OpenAI 本机测试的成品页可另选「生成 9 张动态 GIF」。每格以对应静态 PNG 为唯一图片参考，直接请求 768×768、十帧的透明 GIF。预览和单张高清下载使用 API 原始画幅，聊天版 ZIP 使用 240×240。两种导出保留源帧时长，启用文案时逐帧叠加。原始动画和提示词随作品保存在 `animations/`，原始画幅大于聊天版的已有动画也能直接提供高清下载。整套首次最多额外发起九次计费调用。 [OpenAI GIF 输出说明](https://developers.openai.com/api/docs/guides/image-generation#generate-animated-gif-output)
+
+OpenAI 默认使用 `gpt-image-2.6-flare`，四风格 1024×1024，九宫格 2048×2048，均为 medium。按官方计算器，输出两张母图约 $0.13179，再加上提示词与参考图输入费用。文字输入、图片输入和图片输出分别为每百万 token 5、8、30 美元。API 返回用量后，测试页会显示当前作品的估算。已有火山 Flash 2K 流程两次出图合计 ¥0.24。 [OpenAI 生图计费计算器](https://developers.openai.com/api/docs/guides/image-generation#calculating-costs) · [OpenAI API 定价](https://developers.openai.com/api/docs/pricing) · [火山方舟定价](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh)
+
+已激活的 ChatGPT Pro API 赠额优先抵扣对应 API 组织的用量。实际调用成本与赠额余额分别在 [OpenAI 用量](https://platform.openai.com/usage)和 [API 赠额](https://platform.openai.com/settings/organization/billing/credit-grants)查看。
 
 ## 测试
 
@@ -163,12 +185,14 @@ curl --fail --silent http://127.0.0.1:4173/sticker/api/catalog \
 | --- | --- |
 | 运行与地址 | `EMJO_MODE`、`EMJO_PUBLIC_URL`、`EMJO_ASSET_URL`、`EMJO_DATA_DIR`、`EMJO_SESSION_SIGNING_SECRET` |
 | 独立数据库 | `EMJO_MYSQL_HOST`、`EMJO_MYSQL_PORT`、`EMJO_MYSQL_DATABASE`、`EMJO_MYSQL_USER`、`EMJO_MYSQL_PASSWORD` |
-| 生图 | `VOLCENGINE_API_KEY`、`VOLCENGINE_BASE_URL`、`VOLCENGINE_MODEL_ID`、`VOLCENGINE_FINAL_SIZE`、`EMJO_REQUIRE_STYLE_PREVIEW` |
+| 生图 | `EMJO_IMAGE_PROVIDER`（默认 `volcengine`，可选 `openai`）、所选服务商的密钥和模型配置、`EMJO_REQUIRE_STYLE_PREVIEW` |
 | 支付 | `PADDLE_ENVIRONMENT`、`PADDLE_CLIENT_TOKEN`、`PADDLE_API_KEY`、`PADDLE_PRODUCT_ID`、各商品 `PADDLE_PRICE_*_ID`、`PADDLE_WEBHOOK_SECRET` |
 | 邮件 | `RESEND_API_KEY`、`MAIL_FROM`；发件域名须在 Resend 验证。 |
 | 抠图、配字与保留 | `EMJO_BACKGROUND_REMOVAL_MODE`、`U2NET_HOME`、`EMJO_FONT_PATH`、`EMJO_DEBUG_RETAIN_ASSETS` |
 
-正式 Paddle 环境值为 `live`。结账使用 Paddle.js；签名通知入队后，后端通过交易读取接口复核完成状态、订单、价格、商品、数量和优惠，确认后才授予权益与交付。不能仅凭前端成功事件解锁。
+正式 Paddle 环境值为 `live`。结账前核对 Paddle 的美元基础报价，再打开 Paddle.js。签名通知入队后，后端通过交易读取接口复核完成状态、订单、价格、商品、数量和优惠，确认后授予权益并交付。[套餐与部署条件](docs/product/IOS_APP_DESIGN_2026-12-01.md#19-三套推荐与十美元底价2026-12-03)
+
+正式环境可在服务的 `EnvironmentFile` 设置 `EMJO_IMAGE_PROVIDER=openai` 和 `OPENAI_API_KEY`，新任务即使用 OpenAI 生图，继续依照邮箱、付款及套数规则授予权益。已创建任务沿用其保存的供应商和模型参数，待原服务商任务完成后再移除其凭据。若启用了免费制作日预算，切换服务商时按实测用量更新 `EMJO_COST_PER_GENERATION_CNY`。
 
 线上目前使用本地 rembg／u2netp，不宣称图片模型原生输出透明。启用抠图时另安装 `server/requirements-matting.txt` 并预先配置本地模型；不要让请求临时下载未验收的大模型。正式资源与质量限制见最新交接。
 

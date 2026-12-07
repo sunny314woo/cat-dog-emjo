@@ -11,7 +11,11 @@ def main():
     from PIL import Image
     from rembg import new_session, remove
     from matting import repair_foreground_alpha
-    session=new_session('u2netp',providers=['CPUExecutionProvider'])
+    if len(sys.argv)>3:
+        # This adapter opens exactly the supplied ONNX file without downloading a model.
+        session=new_session('u2net_custom',model_path=sys.argv[3],providers=['CPUExecutionProvider'])
+    else:
+        session=new_session('u2netp',providers=['CPUExecutionProvider'])
     with Image.open(sys.argv[1]) as source:
         source.load()
         if source.width*source.height>5_000_000:raise ValueError('Image too large')

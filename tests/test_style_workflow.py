@@ -7,7 +7,9 @@ from server.main import create_app
 from server.providers import Providers, ProviderError
 from server.settings import ROOT, Settings
 from server.store import DemoStore
-from server.catalog import EXPRESSIONS, PACK_PROMPT_VERSION
+from server.catalog import EXPRESSIONS, PACK_PROMPT_VERSION, build_prompt
+from server.expressive_prompts import PET_CELL_VIEWS, PET_GAZE_CELL
+from server.scene_packs import SCENES
 
 
 @pytest.fixture
@@ -61,7 +63,8 @@ def test_original_and_only_selected_style_reach_final_request(workflow,monkeypat
     assert '第一张为身份与构图主参考' not in final_prompt
     assert len({e['pose'] for e in EXPRESSIONS})==9
     for expression in EXPRESSIONS:
-        line=next(line for line in final_prompt.splitlines() if line.startswith(str(expression['cell_index'])+'. '))
+        prefix = f"其他角色第{expression['cell_index']}格："
+        line = next(line for line in final_prompt.splitlines() if line.startswith(prefix))
         assert expression['pose'] in line and expression['eyes'] in line
         assert expression['label'] not in line
     with service.store.transaction() as tx:
@@ -85,6 +88,72 @@ def test_older_preview_keeps_its_saved_final_prompt_and_version(workflow):
         job=tx.get('jobs',jid)
         assert job['prompt']=='legacy-saved-final-prompt'
         assert job['prompt_version']=='legacy-two-stage'
+
+
+@pytest.mark.parametrize('scene_id', SCENES)
+def test_expressive_pack_has_nine_ordered_actions_with_optional_props(scene_id):
+    scene = SCENES[scene_id]
+    prompts = {
+        on: build_prompt('photo_real_cutout', 3, on, style_reference=True, expressive=True, scene_id=scene_id)
+        for on in (True, False)
+    }
+    for on, prompt in prompts.items():
+        assert '前3张是原照片' in prompt and '最后第4张是所选画风样张' in prompt
+        numbered = [line for line in prompt.splitlines() if line[:1].isdigit()]
+        assert len(numbered) == len(EXPRESSIONS) == 9
+        for i, (line, (_, action, prop)) in enumerate(zip(numbered, scene.reactions), 1):
+            general_action = action + (prop if on else '')
+            gaze_cell = {'work': 1, 'social': 3, 'study': 3}[scene_id]
+            assert (PET_GAZE_CELL in line) is (i == gaze_cell)
+            pet_action, separator, other_action = line.partition(' 其他角色：')
+            assert separator and other_action == general_action
+            assert pet_action.startswith(f'{i}. 猫狗：')
+            if i != gaze_cell:
+                assert PET_CELL_VIEWS[scene_id][i - 1] in pet_action
+            if scene_id == 'social':
+                pet_props = {3: '心形', 5: '花束', 7: '纸巾', 8: '缎带', 9: '睡帽'}
+                assert {prop for prop in pet_props.values() if prop in pet_action} == (
+                    {pet_props[i]} if on and i in pet_props else set())
+        assert all(cell['label'] not in prompt for cell in scene.cells())
+    assert sum(bool(prop) for _, _, prop in scene.reactions) == 5
+
+
+@pytest.mark.parametrize('scene_id,gaze_cell', [('work', 1), ('social', 3), ('study', 3)])
+def test_head_framing_preserves_original_gaze_in_one_cell(scene_id, gaze_cell):
+    prompt = build_prompt('soft_kawaii_chibi', 1, False, True, expressive=True,
+                          pet_framing='head', scene_id=scene_id)
+    lines = [line for line in prompt.splitlines() if line[:1].isdigit()]
+    assert len(lines) == 9
+    assert [i for i, line in enumerate(lines, 1) if PET_GAZE_CELL in line] == [gaze_cell]
+    assert '颈部只在下巴下保留短段' in prompt
+    other_cells = ' '.join(line for i, line in enumerate(lines, 1) if i != gaze_cell)
+    assert all(view in other_cells for view in ('正面', '画面左', '画面右'))
+
+
+def test_regular_pack_keeps_gaze_in_pet_affection_cell_only():
+    from server.catalog import preview_style_ids
+    prompt = build_prompt(preview_style_ids()[0], 2, False, True)
+    lines = [line for line in prompt.splitlines() if line[:1].isdigit()]
+    assert len(lines) == 9
+    assert [i for i, line in enumerate(lines, 1) if PET_GAZE_CELL in line] == [9]
+    assert lines[8].startswith('9. 猫狗：')
+    assert '双眼同时柔和睁开' not in lines[8]
+    assert '其他角色第9格：' in prompt
+    assert lines[0].startswith('1. 猫狗：正面看向观者')
+    assert '鼻尖指向画面右边缘' in lines[3]
+
+
+def test_white_outline_keeps_opaque_fur_and_transparent_canvas():
+    from PIL import Image, ImageDraw
+    from server.imaging import add_white_outline
+
+    sticker = Image.new('RGBA', (64, 64))
+    ImageDraw.Draw(sticker).rectangle((20, 20, 43, 43), fill=(136, 86, 45, 255))
+    outlined = add_white_outline(sticker, 5)
+    assert outlined.getpixel((20, 30)) == (136, 86, 45, 255)
+    assert outlined.getpixel((15, 30)) == (255, 255, 255, 255)
+    assert outlined.getpixel((14, 30))[3] == 0
+    assert outlined.getpixel((0, 0))[3] == 0
 
 
 def test_expired_and_cancelled_preview_release_reservation_once(workflow):

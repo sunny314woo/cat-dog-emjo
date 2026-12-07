@@ -224,7 +224,16 @@
       "id": "PACK_1",
       "name": "1 套制作额度",
       "packs": 1,
-      "usd_minor": 699,
+      "usd_minor": 1000,
+      "for_sale": true,
+      "description": "可分次使用 · 每套 9 张不同表情 · 新制作或解锁已有作品，每套各用 1 套额度"
+    },
+    {
+      "id": "PACK_2",
+      "name": "2 套制作额度",
+      "packs": 2,
+      "usd_minor": 1899,
+      "for_sale": true,
       "description": "可分次使用 · 每套 9 张不同表情 · 新制作或解锁已有作品，每套各用 1 套额度"
     },
     {
@@ -232,6 +241,7 @@
       "name": "3 套制作额度",
       "packs": 3,
       "usd_minor": 1999,
+      "for_sale": true,
       "description": "可分次使用 · 每套 9 张不同表情 · 新制作或解锁已有作品，每套各用 1 套额度"
     },
     {

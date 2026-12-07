@@ -6,6 +6,14 @@ const source = fs.readFileSync(require('node:path').join(__dirname, '../app.js')
 const monitor = source.slice(source.indexOf('let paddleReady,'), source.indexOf('function initPaddle()'));
 const paddleInit = source.slice(source.indexOf('function initPaddle()'), source.indexOf('async function addPhotos'));
 const checkout = source.slice(source.indexOf('async function checkout('), source.indexOf('async function refreshHistory()'));
+const purchaseProducts = source.slice(source.indexOf('function purchaseProducts()'), source.indexOf('function taskButton('));
+const refreshPrices = source.slice(source.indexOf('async function refreshPrices()'), source.indexOf('function inviteURL()'));
+const packDifference = source.slice(source.indexOf('function recommendedPackDifference('), source.indexOf('function renderPackProducts('));
+const orderHistory = source.slice(source.indexOf('function renderHistory('), source.indexOf("action('balance-unlock-button'"));
+const product = (packs, amount) => ({id:`PACK_${packs}`,packs,usd_minor:amount,available:true,price_id:`price-${packs}`});
+const catalog = () => ({min_purchase_packs:1,min_purchase_usd_minor:1000,paddle:{clientToken:'test'},products:[
+  {...product(0,699),id:'FIRST_PACK_UNLOCK'}, product(1,1000), product(2,1899), product(3,1999), product(5,2999),
+]});
 
 function page(responses, storage = new Map([['emjo-order', 'order-1']])) {
   const status = {textContent: '', hidden: true};
@@ -108,6 +116,14 @@ test('an extra charge on a paid order remains a visible review issue', async () 
   assert.equal(p.timers.length,0);
 });
 
+test('a verified below-minimum payment is not reported as a duplicate charge', async () => {
+  const p=page([{state:'PAID',payment_review_required:true,payment_issues:['below_purchase_minimum']}]);
+  vm.runInContext("monitorPayment('order-1')",p.context);await p.settle();
+  assert.match(p.status.textContent,/付款金额需要核对/);
+  assert.match(p.status.textContent,/请勿重复付款/);
+  assert.doesNotMatch(p.status.textContent,/额外付款/);
+});
+
 test('an already unlocked target reports retained quota instead of another consumption', async () => {
   const p=page([{state:'PAID',generation_id:'generation-1',fulfillment:'ALREADY_UNLOCKED',delivery_state:'SENT'}]);
   vm.runInContext("monitorPayment('order-1')",p.context);await p.settle();
@@ -118,15 +134,17 @@ test('an already unlocked target reports retained quota instead of another consu
 
 function checkoutPage(workflow){
   const calls=[];
+  const paddle=[];
   const context=vm.createContext({
-    me:{email:'buyer@example.com'},catalog:{order_workflow:workflow},
+    me:{email:'buyer@example.com'},catalog:{...catalog(),order_workflow:workflow},
+    localizedPrices:new Map([['PACK_1',{label:'$10.00'}],['PACK_2',{label:'$18.99'}],['PACK_3',{label:'$19.99'}],['PACK_5',{label:'$29.99'}]]),
     api:async(path,body)=>{calls.push({path,body});return {order_id:'order-1',items:[],customData:{},customer:{}}},
     $:()=>({close:()=>{},showModal:()=>{}}),saved:()=>{},initPaddle:async()=>{},
-    Paddle:{Checkout:{open:()=>{}}},paymentStatus:()=>{},refreshHistory:()=>{},
+    Paddle:{Checkout:{open:options=>paddle.push(options)}},paymentStatus:()=>{},refreshHistory:()=>{},
     document:{documentElement:{lang:'zh-CN'}},
   });
-  vm.runInContext(checkout,context);
-  return {calls,context};
+  vm.runInContext(purchaseProducts+checkout,context);
+  return {calls,context,paddle};
 }
 
 test('work-bound purchases are blocked before sending to an older backend', async()=>{
@@ -143,4 +161,78 @@ test('work-bound purchases keep the explicit target while account top-ups have n
   assert.equal(p.calls[1].body.generation_id,null);
   assert.equal(p.calls[0].body.product,'PACK_3');
   assert.equal(p.calls[1].body.product,'PACK_1');
+  assert.equal(p.paddle[0].settings.showAddDiscounts,false);
+});
+
+test('the legacy one-work and five-pack offers cannot start a new checkout', async()=>{
+  const p=checkoutPage('work_bound_packs_v1');
+  await assert.rejects(vm.runInContext("checkout('PACK_5')",p.context),/套餐当前无法购买/);
+  await assert.rejects(vm.runInContext("checkout('FIRST_PACK_UNLOCK','work-1')",p.context),/套餐当前无法购买/);
+  assert.equal(p.calls.length,0);
+  assert.equal(p.paddle.length,0);
+});
+
+function samplePrice(packs, amount, total, label){
+  return {price:{id:`price-${packs}`,unitPrice:{amount,currencyCode:'USD'}},totals:{total},formattedTotals:{total:label}};
+}
+
+async function preview(currencyCode,lineItems){
+  let requested;
+  const localizedPrices=new Map();
+  const context=vm.createContext({catalog:catalog(),me:{email:'buyer@example.com'},accountHistory:null,localizedPrices,
+    initPaddle:async()=>{},renderMe:()=>{},Paddle:{PricePreview:async offer=>{
+      requested=offer.items.map(item=>item.priceId);
+      return {data:{currencyCode,details:{lineItems}}};
+    }},
+  });
+  await vm.runInContext(purchaseProducts+refreshPrices+'refreshPrices()',context);
+  return {localizedPrices, requested:Array.from(requested)};
+}
+
+test('price preview requests 3, 2 and 1 in display order and suppresses an old USD base or a sub-$10 quote', async()=>{
+  const p=await preview('USD',[
+    samplePrice(1,'1000','999','$9.99'),samplePrice(2,'1299','1299','$12.99'),samplePrice(3,'1999','2048','$20.48'),
+  ]);
+  assert.deepEqual(p.requested,['price-3','price-2','price-1']);
+  assert.deepEqual({...p.localizedPrices.get('PACK_3')},{label:'$20.48',currency:'USD',total:2048});
+  assert.equal(p.localizedPrices.size,1);
+  const exact=await preview('USD',[samplePrice(1,'1000','1000','$10.00')]);
+  assert.equal(exact.localizedPrices.get('PACK_1').label,'$10.00');
+});
+
+test('price preview keeps the provider-formatted amount in a local currency', async()=>{
+  const p=await preview('GBP',[samplePrice(1,'1000','849','£8.49')]);
+  assert.equal(p.localizedPrices.get('PACK_1').label,'£8.49');
+});
+
+test('recommendation only states a price difference when current USD quotes support it', async()=>{
+  const two=samplePrice(2,'1899','1899','$18.99');
+  const three=samplePrice(3,'1999','1999','$19.99');
+  const context=vm.createContext({catalog:catalog(),localizedPrices:(await preview('USD',[two,three])).localizedPrices});
+  vm.runInContext(purchaseProducts+packDifference,context);
+  const label=()=>vm.runInContext('recommendedPackDifference(availablePackProducts())',context);
+  assert.equal(label(),'比 2 套多 $1，多 1 套');
+  context.localizedPrices.set('PACK_3',{label:'$20.03',currency:'USD',total:2003});
+  assert.equal(label(),'比 2 套多 $1.04，多 1 套');
+  context.localizedPrices.set('PACK_3',{label:'£15.99',currency:'GBP',total:1599});
+  assert.equal(label(),'');
+  context.localizedPrices.delete('PACK_3');
+  assert.equal(label(),'');
+});
+
+test('a retired pending order offers its work and refresh rather than reopening checkout',()=>{
+  const element=(tag,text,className)=>({tag,text,className,childNodes:[],append(...children){this.childNodes.push(...children)},replaceChildren(){this.childNodes=[]}});
+  const lists={'order-list':element('div'),'work-list':element('div')};
+  const context=vm.createContext({catalog:catalog(), localizedPrices:new Map([['PACK_1','$10.00']]),
+    $:id=>lists[id],node:element,taskButton:(label,action)=>({label,action}),shortId:id=>id.slice(0,8),
+    orderAmount:item=>item.amount===699?'USD 6.99':'',priceLabel:()=>'$10.00',
+  });
+  vm.runInContext(purchaseProducts+orderHistory+"renderHistory({jobs:[],orders:[{id:'old-1',product:'PACK_1',state:'PENDING',amount:699,created:0,generation_id:'work-1',can_resume_checkout:false},{id:'new-1',product:'PACK_1',state:'PENDING',created:0,can_resume_checkout:true}]})",context);
+  const [retired,active]=lists['order-list'].childNodes;
+  const children=retired.childNodes.flatMap(el=>el.childNodes);
+  assert.ok(children.some(el=>el.text==='原订单金额 USD 6.99'));
+  assert.ok(children.some(el=>el.label==='查看作品的解锁方式'));
+  assert.ok(children.some(el=>el.label==='刷新状态'));
+  assert.ok(!children.some(el=>el.label==='继续付款'));
+  assert.ok(active.childNodes.flatMap(el=>el.childNodes).some(el=>el.label==='继续付款'));
 });

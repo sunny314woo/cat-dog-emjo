@@ -26,3 +26,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 /test-results/
+
+# Local test photo inputs and generated results; may include third-party copyrighted material.
+/local-test-assets/
+/test-results/

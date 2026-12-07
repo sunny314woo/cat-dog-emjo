@@ -91,13 +91,19 @@ def signed_in(service,email,referral=None):
     service.verify_code(session['id'],email,'123456',referral)
     return session['id'],service.current(session['id'])[1]
 
-def payment_order(service,uid,oid,product='PACK_3',jid=None):
+def paddle_price(price_id, usd_minor):
+    return {'id': price_id, 'status': 'active', 'product_id': 'pro_test', 'billing_cycle': None,
+            'trial_period': None, 'unit_price_overrides': [],
+            'unit_price': {'amount': str(usd_minor), 'currency_code': 'USD'}}
+
+
+def payment_order(service,uid,oid,product='PACK_3',jid=None,amount='1999'):
     with service.store.transaction() as tx:
         tx.put('orders',oid,{'id':oid,'user_id':uid,'job_id':jid,'product':product,
             'price_id':'pri_test','state':'PENDING','transaction_id':'txn_'+oid,'created':service.clock()})
     return {'id':'txn_'+oid,'status':'completed','custom_data':{'emjo_order_id':oid},
         'items':[{'quantity':1,'price':{'id':'pri_test','product_id':'pro_test'}}],
-        'details':{'totals':{'total':'1999'}},'currency_code':'USD'}
+        'details':{'totals':{'total':amount}},'currency_code':'USD'}
 
 def test_payment_referral_idempotency_refund_and_failure(setup,monkeypatch):
     _,service,catalog=setup
@@ -246,6 +252,7 @@ def test_wrong_product_notification_is_held_for_review(setup,monkeypatch):
     monkeypatch.setenv('PADDLE_PRICE_PACK_3_ID','pri_test')
     monkeypatch.setenv('PADDLE_WEBHOOK_SECRET','test-secret')
     monkeypatch.setenv('PADDLE_API_KEY','test-api-key')
+    service.providers.paddle=lambda method,path:paddle_price('pri_test',1999)
     with pytest.raises(RuleError,match='请勿重复付款'):
         service.checkout(sid,'PACK_3',order_id='mismatch')
 
@@ -359,7 +366,10 @@ def test_paddlejs_checkout_reuses_order_and_does_not_need_write_api(setup,monkey
     monkeypatch.setenv('PADDLE_PRODUCT_ID','pro_test')
     monkeypatch.setenv('PADDLE_WEBHOOK_SECRET','test-secret')
     monkeypatch.setenv('PADDLE_API_KEY','test-api-key')
-    service.providers.paddle=lambda *args:pytest.fail('Opening checkout must not call a write API')
+    def quote(method,path):
+        assert (method,path)==('GET','/prices/pri_three'), 'Opening checkout must not call a write API'
+        return paddle_price('pri_three',1999)
+    service.providers.paddle=quote
     first=service.checkout(sid,'PACK_3')
     assert first['items']==[{'priceId':'pri_three','quantity':1}]
     assert first['customer']['email']=='pay@example.com'
@@ -437,12 +447,13 @@ def test_pack_purchased_after_login_can_resume_anonymous_style_preview(setup):
         assert tx.get('grants','later-pack')['available']==0
 
 
-def test_pending_unlock_orders_stay_bound_per_work_and_are_resumable(setup,monkeypatch):
+def test_retired_pending_order_stays_bound_and_current_ten_dollar_pack_opens_checkout(setup,monkeypatch):
     _,service,_=setup
     sid,user=signed_in(service,'orders@example.com')
     service.s.mode='live'
     monkeypatch.setenv('PADDLE_PRICE_FIRST_PACK_UNLOCK_ID','pri_first')
     monkeypatch.setenv('PADDLE_PRICE_PACK_1_ID','pri_one')
+    monkeypatch.setenv('PADDLE_PRICE_PACK_5_ID','pri_five')
     monkeypatch.setenv('PADDLE_PRODUCT_ID','pro_test')
     monkeypatch.setenv('PADDLE_WEBHOOK_SECRET','test-secret')
     monkeypatch.setenv('PADDLE_API_KEY','test-api-key')
@@ -452,24 +463,26 @@ def test_pending_unlock_orders_stay_bound_per_work_and_are_resumable(setup,monke
         with service.store.transaction() as tx:
             tx.put('jobs',jid,{'id':jid,'session_id':sid,'user_id':user['id'],'state':'READY',
                 'free':True,'unlocked':False,'selected':[],'expires':service.clock()+86400,'created':service.clock()})
-    now=[100000]
-    service.clock=lambda:now[0]
-    old=service.checkout(sid,'FIRST_PACK_UNLOCK','work-old')
-    pack=service.checkout(sid,'PACK_1')
-    assert pack['order_id']!=old['order_id']
-    with pytest.raises(RuleError) as early:
-        service.checkout(sid,'FIRST_PACK_UNLOCK','work-new')
-    assert early.value.status==409
-    now[0]+=86401
-    with pytest.raises(RuleError) as late:
-        service.checkout(sid,'FIRST_PACK_UNLOCK','work-new')
-    assert late.value.status==409
-    assert service.checkout(sid,'FIRST_PACK_UNLOCK','work-old',old['order_id'])==old
-    with service.store.transaction() as tx:
-        assert tx.get('orders',old['order_id'])['job_id']=='work-old'
-        assert tx.get('orders',pack['order_id'])['product']=='PACK_1'
-    history=service.account_history(sid)
-    assert {o['id'] for o in history['orders']}=={old['order_id'],pack['order_id']}
+    old=payment_order(service,user['id'],'old-order','FIRST_PACK_UNLOCK','work-old',amount='699')
+    def quote(method,path):
+        assert (method,path)==('GET','/prices/pri_one')
+        return paddle_price('pri_one',1000)
+    service.providers.paddle=quote
+    for product,jid,oid in [('FIRST_PACK_UNLOCK','work-old','old-order'),('PACK_5',None,None)]:
+        with pytest.raises(RuleError) as denied:
+            service.checkout(sid,product,jid,oid)
+        assert denied.value.code=='retired_product'
+    pack=service.checkout(sid,'PACK_1','work-new')
+    assert pack==service.checkout(sid,'PACK_1','work-new',pack['order_id'])
+    orders={o['id']:o for o in service.account_history(sid)['orders']}
+    assert not orders['old-order']['can_resume_checkout']
+    assert orders['old-order']['generation_id']=='work-old'
+    assert orders[pack['order_id']]['can_resume_checkout']
+    service.complete_payment('prior-checkout-completed',old)
+    assert service.job(sid,'work-old')['unlocked']
+    assert not service.job(sid,'work-new')['unlocked']
+    old_order=next(o for o in service.account_history(sid)['orders'] if o['id']=='old-order')
+    assert old_order['amount']==699 and old_order['state']=='PAID'
 
 
 def test_api_cors_only_allows_product_origin(tmp_path):
@@ -636,18 +649,19 @@ def test_pack_purchase_preserves_original_trial_unlock_in_either_notification_or
                       'PADDLE_API_KEY':'test-api-key','PADDLE_PRICE_PACK_3_ID':'pri_three',
                       'PADDLE_PRICE_FIRST_PACK_UNLOCK_ID':'pri_first'}.items():
         monkeypatch.setenv(key,value)
+    service.providers.paddle=lambda method,path:paddle_price('pri_three',1999)
     pack=service.checkout(sid,'PACK_3')
     if completion_order=='pack_before_unlock_checkout':
         service.complete_payment('evt_pack_first',checkout_transaction(pack))
         assert service.current(sid)[1]['paid_once'] is True
-    unlock=service.checkout(sid,'FIRST_PACK_UNLOCK','original-trial')
-    notifications=[('evt_unlock',checkout_transaction(unlock))]
+    unlock=payment_order(service,user['id'],'legacy-trial-unlock','FIRST_PACK_UNLOCK','original-trial',amount='699')
+    notifications=[('evt_unlock',unlock)]
     if completion_order=='pack_then_unlock':notifications.insert(0,('evt_pack',checkout_transaction(pack)))
     if completion_order=='unlock_then_pack':notifications.append(('evt_pack',checkout_transaction(pack)))
     for event,data in notifications:service.complete_payment(event,data)
     # Duplicate notifications do not grant more packs or queue a second delivery.
     service.complete_payment('evt_pack_duplicate',checkout_transaction(pack))
-    service.complete_payment('evt_unlock_duplicate',checkout_transaction(unlock))
+    service.complete_payment('evt_unlock_duplicate',unlock)
     assert service.job(sid,'original-trial')['unlocked'] is True
     assert service.job(sid,'original-trial')['selected']==[1,2]
     assert archive.read_bytes()==original
@@ -656,7 +670,7 @@ def test_pack_purchase_preserves_original_trial_unlock_in_either_notification_or
     assert service.me(inviter_sid)['pack_balance']==1
     with service.store.transaction() as tx:
         assert len(tx.all('jobs'))==1 and len(tx.all('mail'))==1
-        assert tx.get('orders',unlock['order_id'])['state']=='PAID'
+        assert tx.get('orders','legacy-trial-unlock')['state']=='PAID'
         assert tx.get('orders',pack['order_id'])['state']=='PAID'
 
 
@@ -689,8 +703,8 @@ def test_duplicate_first_unlock_notifications_serialize_to_one_success(setup,mon
     for key,value in {'PADDLE_WEBHOOK_SECRET':'test-hook','PADDLE_API_KEY':'test-api-key',
                       'PADDLE_PRICE_FIRST_PACK_UNLOCK_ID':'pri_first'}.items():
         monkeypatch.setenv(key,value)
-    with pytest.raises(RuleError,match='首次优惠已使用'):
+    with pytest.raises(RuleError,match='旧套餐已下架'):
         service.checkout(sid,'FIRST_PACK_UNLOCK','trial-three')
     service.refund('evt_refund_first',paid['transaction_id'])
-    with pytest.raises(RuleError,match='首次优惠已使用'):
-        service.checkout(sid,'FIRST_PACK_UNLOCK','trial-three')
+    with service.store.transaction() as tx:
+        assert service._first_unlock_used(tx,user['id'])

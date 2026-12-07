@@ -16,6 +16,7 @@ class Tx:
     def put(self, bucket, key, value): raise NotImplementedError
     def delete(self, bucket, key): raise NotImplementedError
     def all(self, bucket): raise NotImplementedError
+    def items(self, bucket): raise NotImplementedError
 
 class MemoryTx(Tx):
     def __init__(self, data): self.data = data
@@ -23,6 +24,7 @@ class MemoryTx(Tx):
     def put(self, bucket, key, value): self.data.setdefault(bucket, {})[key] = deepcopy(value)
     def delete(self, bucket, key): self.data.get(bucket, {}).pop(key, None)
     def all(self, bucket): return deepcopy(list(self.data.get(bucket, {}).values()))
+    def items(self, bucket): return deepcopy(list(self.data.get(bucket, {}).items()))
 
 class DemoStore:
     def __init__(self, path=None):
@@ -56,6 +58,10 @@ class MySQLTx(Tx):
     def all(self, bucket):
         self.cursor.execute('SELECT payload FROM emjo_records WHERE bucket=%s', (bucket,))
         return [json.loads(row[0]) for row in self.cursor.fetchall()]
+
+    def items(self, bucket):
+        self.cursor.execute('SELECT record_id,payload FROM emjo_records WHERE bucket=%s', (bucket,))
+        return [(key,json.loads(payload)) for key,payload in self.cursor.fetchall()]
 
 class MySQLStore:
     def connect(self):

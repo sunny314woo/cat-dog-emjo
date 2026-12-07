@@ -35,8 +35,8 @@ On 2026-10-20, the public API still lacked `order_workflow`. The new frontend th
 | --- | --- |
 | Email and free trial | Production requires email verification before creation. Each normalized email has one free trial, with two chosen stickers available to download and share. |
 | Two-stage generation | One personalized 2×2 style sheet, followed by one 3×3 sticker sheet using the selected style and original photos: two image-generation calls per completed set. |
-| Existing-work unlock | Payment unlocks the same nine existing stickers without regeneration. A first-work promotional unlock does not grant extra creation credits. Valid completed transactions with a full discount are supported. |
-| Set credits | Products grant 1, 3, or 5 set credits. One credit can unlock an existing work or fund a new set. A purchase bound to a work uses one credit for it and retains the rest. Products without complete configuration or a successful live price quote are hidden. |
+| Existing-work unlock | Use one credit to unlock the same nine existing stickers. A new pack purchased from a work unlocks it and adds its unused credits to the account. Valid historical transactions with a full discount are supported. |
+| Set credits | New packages grant 1, 2, or 3 set credits at USD base prices of $10.00, $18.99, and $19.99. One credit can unlock an existing work or fund a new set. A purchase bound to a work uses one credit for it and retains the rest. Purchase buttons require configured checkout and a verified price quote. |
 | Works and orders | Each work has its own thumbnail, identifier, unlock state, and source order. Orders expose actual settlement amounts, credit usage, remaining credits, and related works. A zero balance does not remove access to unlocked works. |
 | Delivery | The same nine stickers are exported as PNG, static GIF, and WebP at multiple sizes, with a ZIP and an email delivery queue. |
 | Prompt adapter | `v0.9-human-silhouette` strengthens identity, pose variation, coordinated eyes, and complete clothing silhouettes. Deployment alone does not establish image-quality acceptance. |
@@ -53,8 +53,8 @@ The 3-set and 5-set payment mappings and public price quotes were checked. Succe
 2. Generate one personalized 2×2 style sheet and crop it into four choices. All thirteen candidate styles remain in the catalog; the interface currently exposes four.
 3. Generate one nine-cell sheet from the original photos and the selected single style reference. The second stage does not combine all four styles. There is no free-form user prompt or per-sticker AI repainting.
 4. Process transparency locally, separate complete subjects, scale and arrange them, and optionally add fixed captions. Show protected previews before full access is granted.
-5. An eligible first trial can claim any two stickers; the selection becomes fixed after confirmation. A qualifying payment or one existing set credit unlocks all nine stickers from that same work and queues delivery. The first-work discount is limited to one use; ordinary purchases and credit-based unlocks remain available for other works.
-6. Later creation reserves one set credit, consumes it on success, and returns it after a technical failure. Accounts may purchase 1, 3, or 5 credits repeatedly. Signing in on another device, clearing browser data, or signing out does not reset the email's free-trial eligibility.
+5. An eligible first trial can claim any two stickers. The selection becomes fixed after confirmation. Using one existing credit or buying a pack from that work unlocks all nine stickers and queues delivery. The remaining credits stay in the account.
+6. Later creation reserves one set credit, consumes it on success, and returns it after a technical failure. Accounts may purchase 1, 2, or 3 credits repeatedly. Free-trial eligibility follows the verified email across devices and sign-ins.
 
 **One set means nine different expressions.** Different file formats and sizes do not count as extra sets. Each current creation produces one set; the project does not yet offer an existing library of 27 distinct expressions. Multi-set products are credits for separate uses, not a promise of 27 or 45 new images immediately after payment.
 
@@ -94,13 +94,15 @@ EMJO_DATA_DIR=.local-data EMJO_PUBLIC_URL=http://127.0.0.1:4173/sticker .venv/bi
 
 Open [http://127.0.0.1:4173/sticker/](http://127.0.0.1:4173/sticker/). The local demo verification code is **`123456`**. Stop the process with `Ctrl+C`.
 
-`tools/run_local.py` forces `demo` mode. It uses fixed sample images for interaction testing rather than generating from newly uploaded photos. It makes no real image-provider calls, takes no payments, and sends no real email. Private demo state is stored in `.local-data/`. MySQL, service credentials, and a matting model are not required for the local demo.
+By default, `tools/run_local.py` runs the sample demo with fixed images. It stores private demo state in `.local-data/`.
 
 The complete interface depends on FastAPI. Opening the HTML directly or serving only static files with `http.server` is insufficient. Keep the demo data directory separate from production data.
 
 Chinese captions require a Chinese font even in the demo. macOS can use PingFang or STHeiti; Linux can use Noto CJK. Set `EMJO_FONT_PATH` to a suitable font file in other environments. Export fails when a usable font is missing rather than delivering images with missing glyphs.
 
 To retain local generated assets while debugging, prefix the startup command with `EMJO_DEBUG_RETAIN_ASSETS=true`. This only changes that local process; it does not change server configuration.
+
+Run `.venv/bin/python tools/run_local.py --test --provider openai` to use the real image API at [the local test page](http://127.0.0.1:4174/sticker/). The launcher reads `OPENAI_API_KEY` from the ignored `.env.image-test` file. The two image requests use API credits. A finished test work can be downloaded directly without signing in or checking out. See the [Chinese README](README.md#本机真实生图) for configuration and cost details.
 
 ## Tests
 
@@ -195,7 +197,7 @@ Configuration names are documented in [.env.example](.env.example). Real values 
 | --- | --- |
 | Runtime and URLs | `EMJO_MODE`, `EMJO_PUBLIC_URL`, `EMJO_ASSET_URL`, `EMJO_DATA_DIR`, `EMJO_SESSION_SIGNING_SECRET` |
 | Independent database | `EMJO_MYSQL_HOST`, `EMJO_MYSQL_PORT`, `EMJO_MYSQL_DATABASE`, `EMJO_MYSQL_USER`, `EMJO_MYSQL_PASSWORD` |
-| Image generation | `VOLCENGINE_API_KEY`, `VOLCENGINE_BASE_URL`, `VOLCENGINE_MODEL_ID`, `VOLCENGINE_FINAL_SIZE`, `EMJO_REQUIRE_STYLE_PREVIEW` |
+| Image generation | `EMJO_IMAGE_PROVIDER` (`volcengine` by default or `openai`), the selected provider's key and model settings, and `EMJO_REQUIRE_STYLE_PREVIEW` |
 | Payments | `PADDLE_ENVIRONMENT`, `PADDLE_CLIENT_TOKEN`, `PADDLE_API_KEY`, `PADDLE_PRODUCT_ID`, product-specific `PADDLE_PRICE_*_ID` values, `PADDLE_WEBHOOK_SECRET` |
 | Email | `RESEND_API_KEY`, `MAIL_FROM`; the sender domain must be verified in Resend. |
 | Matting, captions, retention | `EMJO_BACKGROUND_REMOVAL_MODE`, `U2NET_HOME`, `EMJO_FONT_PATH`, `EMJO_DEBUG_RETAIN_ASSETS` |
